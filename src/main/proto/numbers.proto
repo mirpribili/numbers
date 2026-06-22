@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package numbers;
+
+option java_multiple_files = true;
+option java_package = "numbers.generated";
+option java_outer_classname = "NumbersProto";
+
+service NumbersService {
+  rpc generateNumbers(NumbersRequest) returns (stream NumbersResponse);
+}
+
+message NumbersRequest {
+  int64 firstValue = 1;
+  int64 lastValue = 2;
+}
+
+message NumbersResponse {
+  int64 value = 1;
+}
